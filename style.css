@@ -1,0 +1,339 @@
+:root{
+  --ink:#121416; --steel:#1c2024; --steel2:#262b31; --line:#3a4149;
+  --paper:#eef0f1; --mute:#9aa3ab; --fire:#ff6a1a; --fire2:#ffb347;
+  --jp:"Zen Kaku Gothic New",system-ui,sans-serif; --en:"Oswald","Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--jp);background:var(--ink);color:var(--paper);line-height:1.8;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+b{font-weight:700}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;background:rgba(18,20,22,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+.hd__logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:.08em}
+.hd__mark{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--fire);color:var(--ink);font-family:var(--en);font-size:15px;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.hd__nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:700}
+.hd__nav a:hover{color:var(--fire2)}
+.hd__cta{background:var(--fire);color:var(--ink)!important;padding:8px 18px}
+.hd__btn{display:none;background:none;border:0;width:40px;height:40px;position:relative;cursor:pointer}
+.hd__btn span{position:absolute;left:8px;right:8px;height:2px;background:var(--paper);transition:.25s}
+.hd__btn span:first-child{top:15px}.hd__btn span:last-child{top:24px}
+.hd.is-open .hd__btn span:first-child{top:19px;transform:rotate(45deg)}
+.hd.is-open .hd__btn span:last-child{top:19px;transform:rotate(-45deg)}
+
+/* FV */
+.fv{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px 6vw 110px;overflow:hidden}
+.fv__img{position:absolute;inset:0}
+.fv__img img{filter:saturate(.85) contrast(1.05)}
+.fv__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,20,22,.95) 0%,rgba(18,20,22,.75) 45%,rgba(18,20,22,.2) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 35%)}
+.fv__body{position:relative;max-width:640px}
+.fv__en{font-family:var(--en);letter-spacing:.3em;color:var(--fire);font-size:13px;margin-bottom:18px}
+.fv__h{font-size:clamp(38px,6.4vw,76px);line-height:1.22;font-weight:900;letter-spacing:.02em}
+.fv__h em{font-style:normal;color:var(--fire);text-shadow:0 0 28px rgba(255,106,26,.45)}
+.fv__lead{margin-top:24px;font-size:clamp(14px,1.4vw,16px);color:#d3d8dc}
+.fv__btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.fv__tags{position:absolute;left:0;right:0;bottom:0;display:flex;gap:0;border-top:1px solid var(--line);background:rgba(18,20,22,.7);overflow-x:auto}
+.fv__tags li{flex:1 0 auto;padding:14px 22px;font-size:13px;font-weight:700;text-align:center;border-right:1px solid var(--line);white-space:nowrap}
+.fv__tags li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--fire);margin-right:9px;vertical-align:middle}
+
+.btn{display:inline-block;padding:16px 28px;font-weight:700;font-size:15px;transition:.2s}
+.btn--fire{background:var(--fire);color:var(--ink)}
+.btn--fire:hover{background:var(--fire2)}
+.btn--line{border:1px solid var(--paper)}
+.btn--line:hover{background:var(--paper);color:var(--ink)}
+
+/* sections */
+.sec{padding:110px 6vw}
+.sec__head{max-width:860px;margin-bottom:54px}
+.sec__en{font-family:var(--en);color:var(--fire);letter-spacing:.25em;font-size:13px}
+.sec__h{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.35;margin-top:8px}
+.sec__lead{margin-top:20px;color:#c9cfd4}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* services */
+.svc{background:var(--steel)}
+.svc__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc__card{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--steel2)}
+.svc__card--main{grid-row:span 2;grid-column:span 2;aspect-ratio:auto}
+.svc__card img{transition:transform .6s}
+.svc__card:hover img{transform:scale(1.05)}
+.svc__card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,12,14,.92) 0%,rgba(10,12,14,.2) 60%)}
+.svc__txt{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
+.svc__txt h3{font-size:19px;font-weight:900;margin:4px 0 6px}
+.svc__card--main .svc__txt h3{font-size:28px}
+.svc__txt p{font-size:13px;color:#cdd3d8;line-height:1.7}
+.svc__no{font-family:var(--en);color:var(--fire);font-size:14px}
+.svc__ph{position:absolute;inset:0;display:grid;place-items:start center;padding-top:30%;color:var(--mute);font-size:13px;background:repeating-linear-gradient(45deg,#22272c 0 12px,#1f2328 12px 24px)}
+
+/* repair / before-after */
+.ba{max-width:1100px}
+.ba__tabs{display:flex;gap:0;margin-bottom:0}
+.ba__tabs button{flex:1;padding:16px;font:700 14px var(--jp);letter-spacing:.05em;background:var(--steel2);color:var(--mute);border:0;cursor:pointer;transition:.2s}
+.ba__tabs button.is-on{background:var(--fire);color:var(--ink)}
+.ba__stage{position:relative;aspect-ratio:4/3;max-height:72svh;width:100%;background:#000;overflow:hidden}
+.ba__pane{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.ba__pane.is-on{opacity:1}
+.ba__pane figcaption{position:absolute;left:0;bottom:0;padding:12px 18px;background:rgba(18,20,22,.85);font-size:14px;font-weight:700}
+.repair__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px;max-width:1100px}
+.repair__thumbs figure{background:var(--steel)}
+.repair__thumbs img{aspect-ratio:4/3;height:auto}
+.repair__thumbs figcaption{padding:12px 14px;font-size:13px;color:#cdd3d8}
+.repair__thumbs b{display:block;font-family:var(--en);color:var(--fire);letter-spacing:.1em}
+.repair__why{max-width:1100px;margin-top:60px;padding:40px;border:1px solid var(--line);border-left:4px solid var(--fire);background:var(--steel)}
+.repair__why h3{font-size:24px;font-weight:900;margin-bottom:22px}
+.repair__why li{padding:16px 0;border-top:1px solid var(--line);color:#c9cfd4;font-size:15px}
+.repair__why li b{display:block;color:var(--paper);font-size:17px;margin-bottom:4px}
+
+/* container */
+.cont{background:var(--steel)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1100px;margin-bottom:14px;position:relative}
+.pair figure{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pair__lb{position:absolute;top:0;left:0;z-index:1;padding:6px 14px;font-family:var(--en);letter-spacing:.15em;font-size:14px;background:#55606a}
+.pair__lb--after{background:var(--fire);color:var(--ink)}
+.cont__h3{font-size:24px;font-weight:900;margin:70px 0 26px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px;counter-reset:s}
+.steps li{background:var(--steel2);font-size:13px;color:#c9cfd4}
+.steps img{aspect-ratio:4/3;height:auto}
+.steps b{display:block;padding:14px 16px 4px;font-size:16px;color:var(--paper)}
+.steps span{display:block;padding:0 16px 18px}
+
+/* works gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gal figure{position:relative;aspect-ratio:1;overflow:hidden;background:var(--steel)}
+.gal img{transition:transform .6s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;bottom:0;padding:8px 12px;background:rgba(18,20,22,.85);font-size:13px;font-weight:700}
+
+/* furniture */
+.furn{background:#2a2420}
+.furn__ph{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.furn__ph div{aspect-ratio:4/5;display:grid;place-items:start center;padding-top:20%;color:#8d847c;font-size:13px;background:repeating-linear-gradient(45deg,#332c27 0 12px,#2e2823 12px 24px)}
+
+/* flow */
+.flow__list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.flow__list li{padding:30px 24px 30px 0;border-bottom:1px solid var(--line);font-size:14px;color:#c9cfd4}
+.flow__list li+li{padding-left:24px;border-left:1px solid var(--line)}
+.flow__list span{display:block;font-family:var(--en);font-size:40px;color:var(--fire);line-height:1}
+.flow__list b{display:block;font-size:18px;color:var(--paper);margin:14px 0 8px}
+
+/* contact */
+.contact{background:linear-gradient(180deg,var(--steel) 0%,#191512 100%)}
+.contact__btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px}
+.contact__btn{display:block;padding:28px;border:1px solid var(--line);font-size:22px;font-weight:900;background:var(--steel2);transition:.2s}
+.contact__btn:hover{border-color:var(--fire)}
+.contact__btn--line{background:#06c755;border-color:#06c755;color:#fff}
+.contact__btn small{display:block;font-size:13px;font-weight:700;opacity:.85}
+.contact__btn em{display:block;font-style:normal;font-size:12px;font-weight:400;opacity:.8;margin-top:6px}
+.info{display:grid;grid-template-columns:140px 1fr;max-width:900px;margin-top:50px;border-top:1px solid var(--line)}
+.info dt,.info dd{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info dt{color:var(--mute);font-weight:700}
+
+.ft{padding:40px 6vw 100px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.ft__logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.ft__c{font-size:12px;color:var(--mute)}
+
+.sticky{display:none}
+
+/* reveal: JSが動いた時だけ隠す（動かなければ最初から表示） */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+/* ===== mobile ===== */
+@media (max-width:900px){
+  .hd__btn{display:block}
+  .hd__nav{position:fixed;top:0;left:0;right:0;height:100svh;flex-direction:column;justify-content:center;gap:28px;font-size:20px;background:rgba(18,20,22,.97);opacity:0;pointer-events:none;transition:.3s;z-index:-1}
+  .hd.is-open .hd__nav{opacity:1;pointer-events:auto}
+  .svc__grid{grid-template-columns:1fr 1fr}
+  .svc__card--main{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
+  .repair__thumbs,.steps{grid-template-columns:1fr 1fr}
+  .flow__list{grid-template-columns:1fr 1fr}
+  .flow__list li:nth-child(3){padding-left:0;border-left:0}
+}
+@media (max-width:600px){
+  .sec{padding:80px 5vw}
+  .fv{padding:100px 5vw 120px}
+  .fv__img::after{background:linear-gradient(0deg,rgba(18,20,22,.98) 0%,rgba(18,20,22,.7) 55%,rgba(18,20,22,.35) 100%)}
+  .fv__tags li{padding:12px 14px;font-size:12px}
+  .btn{width:100%;text-align:center}
+  .pair{gap:6px}
+  .pair__lb{font-size:11px;padding:4px 8px}
+  .gal{grid-template-columns:1fr 1fr;gap:8px}
+  .gal figcaption{font-size:11px;padding:6px 8px}
+  .repair__why{padding:26px 20px}
+  .furn__ph{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .flow__list{grid-template-columns:1fr}
+  .flow__list li,.flow__list li+li{padding:24px 0;border-left:0}
+  .contact__btns{grid-template-columns:1fr}
+  .info{grid-template-columns:100px 1fr}
+  .sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;padding:15px;text-align:center;font-weight:900;background:var(--fire);color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+  .ft{flex-direction:column;gap:10px}
+}
+@media (max-width:600px){
+  .ba__tabs button span{display:none}
+  .ba__tabs button{font-family:var(--en);letter-spacing:.15em}
+  body{padding-bottom:70px}
+}
+
+/* =========================================================
+   v0.2 背景：単色をやめて「鉄の工場」の質感を敷く（画像0枚・全部CSS/SVG）
+   ========================================================= */
+.sec,.fv{position:relative;isolation:isolate}
+.sec::before,.sec::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+
+/* 共通：ざらつき（鋼板の地肌） */
+:root{
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* 溶接ビード（うろこ模様）の帯 */
+  --bead:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='16'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23c9ced2'/><stop offset='.5' stop-color='%23767d84'/><stop offset='1' stop-color='%23353a3f'/></linearGradient></defs><path d='M0 16 A7 9 0 0 1 14 16 L14 10 A7 9 0 0 0 0 10 Z' fill='url(%23g)'/><path d='M1 10.5 A6 8 0 0 1 13 10.5' fill='none' stroke='%23ffb347' stroke-opacity='.35' stroke-width='.8'/></svg>");
+  /* 縞鋼板（チェッカープレート） */
+  --checker:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><defs><linearGradient id='h' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffffff' stop-opacity='.16'/><stop offset='1' stop-color='%23000000' stop-opacity='.35'/></linearGradient></defs><rect x='6' y='9' width='18' height='5' rx='2.5' transform='rotate(45 15 11.5)' fill='url(%23h)'/><rect x='20' y='30' width='18' height='5' rx='2.5' transform='rotate(-45 29 32.5)' fill='url(%23h)'/></svg>");
+}
+
+/* 各セクションの上端に溶接ビードを1本通す＝区切り線の代わり */
+.sec + .sec::after,.fv + .sec::after{inset:0 0 auto;height:16px;background:var(--bead) repeat-x;opacity:.9;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+
+/* SERVICE：ヘアライン仕上げのステンレス */
+.svc{background:#1d2226}
+.svc::before{
+  background:
+    var(--noise),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),
+    linear-gradient(115deg,rgba(255,255,255,.07) 0%,transparent 35%,transparent 60%,rgba(255,255,255,.05) 80%,transparent 100%);
+  opacity:.9;mix-blend-mode:normal}
+.svc::before{background-size:220px,auto,auto;opacity:1}
+
+/* 01 肉盛り：熱が残る黒い鉄＝下から赤くにじむ */
+.repair{background:#141516}
+.repair::before{
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 100%,rgba(255,106,26,.22),transparent 70%),
+    radial-gradient(ellipse 40% 30% at 0% 20%,rgba(255,179,71,.08),transparent 70%),
+    var(--noise);
+  background-size:auto,auto,220px}
+
+/* 02 コンテナ：縞鋼板の床 */
+.cont{background:#262b30}
+.cont::before{
+  background:
+    linear-gradient(180deg,rgba(38,43,48,.96) 0%,rgba(38,43,48,.55) 30%,rgba(38,43,48,.55) 70%,rgba(38,43,48,.96) 100%),
+    var(--checker),
+    var(--noise);
+  background-size:auto,44px 44px,220px}
+
+/* 03 製作：図面（方眼紙）＝寸法を測って作る仕事 */
+.works{background:#16202a}
+.works::before{
+  background:
+    linear-gradient(rgba(120,170,210,.13) 1px,transparent 1px) 0 0/100px 100px,
+    linear-gradient(90deg,rgba(120,170,210,.13) 1px,transparent 1px) 0 0/100px 100px,
+    linear-gradient(rgba(120,170,210,.06) 1px,transparent 1px) 0 0/20px 20px,
+    linear-gradient(90deg,rgba(120,170,210,.06) 1px,transparent 1px) 0 0/20px 20px}
+.works .sec__head{position:relative;padding:22px 0 0 26px}
+.works .sec__head::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-left:2px solid var(--fire);border-top:2px solid var(--fire)}
+
+/* 04 家具：黒皮鉄とサビのにじみ */
+.furn{background:#231d19}
+.furn::before{
+  background:
+    radial-gradient(ellipse 35% 50% at 10% 80%,rgba(150,70,25,.35),transparent 70%),
+    radial-gradient(ellipse 30% 40% at 90% 15%,rgba(120,60,25,.28),transparent 70%),
+    radial-gradient(ellipse 20% 25% at 60% 60%,rgba(90,45,20,.25),transparent 70%),
+    var(--noise);
+  background-size:auto,auto,auto,220px}
+
+/* 流れ：鋼板＋斜めの溶接線 */
+.flow{background:#1b1f23}
+.flow::before{
+  background:
+    linear-gradient(-8deg,transparent 0 calc(50% - 1px),rgba(255,106,26,.25) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+    var(--noise);
+  background-size:auto,auto,220px;opacity:.8}
+
+/* 相談：炉の口＝下から火の色 */
+.contact{background:#151210}
+.contact::before{
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 115%,rgba(255,106,26,.38),rgba(255,106,26,.08) 55%,transparent 75%),
+    var(--noise);
+  background-size:auto,220px}
+
+/* フッター：ハザード（黄黒）の細帯 */
+.ft{position:relative;background:#0e0f10}
+.ft::before{content:"";position:absolute;left:0;right:0;top:-1px;height:8px;background:repeating-linear-gradient(-45deg,#f2b51c 0 14px,#111 14px 28px)}
+
+.fv__body,.fv__tags{z-index:1}
+
+/* =========================================================
+   v0.3 背景を白に（源斗さん 2026-12-15）。最初の画面（写真）とフッターだけ黒のまま
+   模様は残す＝白地に薄く（単色に戻さない）
+   ========================================================= */
+:root{
+  --noise-d:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+body{background:#fff;color:#1a1d20}
+.fv{color:var(--paper)}
+
+/* ヘッダー：白 */
+.hd{background:rgba(255,255,255,.92);border-bottom:1px solid #e3e6e9;color:#1a1d20}
+.hd__btn span{background:#1a1d20}
+.sec__lead{color:#4b535b}
+.sec__h{color:#15181b}
+
+/* セクションの地 */
+.svc{background:#f4f5f6}
+.svc::before{background:var(--noise-d),repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px),linear-gradient(115deg,rgba(255,255,255,.9) 0%,transparent 35%,transparent 60%,rgba(255,255,255,.7) 80%,transparent 100%);background-size:220px,auto,auto;opacity:1}
+.repair{background:#fff}
+.repair::before{background:radial-gradient(ellipse 60% 45% at 90% 100%,rgba(255,106,26,.10),transparent 70%),var(--noise-d);background-size:auto,220px}
+.cont{background:#eef0f2}
+.cont::before{background:linear-gradient(180deg,rgba(238,240,242,.95) 0%,rgba(238,240,242,.35) 30%,rgba(238,240,242,.35) 70%,rgba(238,240,242,.95) 100%),var(--checker),var(--noise-d);background-size:auto,44px 44px,220px}
+.works{background:#fff}
+.works::before{background:
+  linear-gradient(rgba(40,110,170,.10) 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(90deg,rgba(40,110,170,.10) 1px,transparent 1px) 0 0/100px 100px,
+  linear-gradient(rgba(40,110,170,.045) 1px,transparent 1px) 0 0/20px 20px,
+  linear-gradient(90deg,rgba(40,110,170,.045) 1px,transparent 1px) 0 0/20px 20px}
+.furn{background:#f7f3ef}
+.furn::before{background:radial-gradient(ellipse 35% 50% at 10% 80%,rgba(170,90,40,.10),transparent 70%),radial-gradient(ellipse 30% 40% at 90% 15%,rgba(170,90,40,.08),transparent 70%),var(--noise-d);background-size:auto,auto,220px}
+.flow{background:#f4f5f6}
+.flow::before{background:linear-gradient(-8deg,transparent 0 calc(50% - 1px),rgba(255,106,26,.35) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(0deg,rgba(0,0,0,.02) 0 1px,transparent 1px 4px),var(--noise-d);background-size:auto,auto,220px;opacity:1}
+.contact{background:#fff}
+.contact::before{background:radial-gradient(ellipse 80% 50% at 50% 115%,rgba(255,106,26,.14),transparent 70%),var(--noise-d);background-size:auto,220px}
+.sec + .sec::after,.fv + .sec::after{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+
+/* 部品の色 */
+.svc__ph{background:repeating-linear-gradient(45deg,#e9ecee 0 12px,#e2e5e8 12px 24px);color:#8a939b}
+.svc__card{background:#e2e5e8}
+.ba__tabs button{background:#e6e9ec;color:#6b747c}
+.repair__thumbs figure{background:#fff;border:1px solid #e3e6e9}
+.repair__thumbs figcaption{color:#4b535b}
+.repair__why{background:#fafbfb;border-color:#e3e6e9;border-left-color:var(--fire)}
+.repair__why h3{color:#15181b}
+.repair__why li{border-top-color:#e3e6e9;color:#4b535b}
+.repair__why li b{color:#15181b}
+.cont__h3{color:#15181b}
+.steps li{background:#fff;color:#4b535b;border:1px solid #e3e6e9}
+.steps b{color:#15181b}
+.gal figure{background:#eef0f2}
+.furn__ph div{background:repeating-linear-gradient(45deg,#efe9e3 0 12px,#e9e2db 12px 24px);color:#9a8f85}
+.flow__list{border-top-color:#d9dde1}
+.flow__list li{border-bottom-color:#d9dde1;color:#4b535b}
+.flow__list li+li{border-left-color:#d9dde1}
+.flow__list b{color:#15181b}
+.contact__btn{background:#fff;border-color:#d9dde1;color:#15181b}
+.info{border-top-color:#d9dde1}
+.info dt,.info dd{border-bottom-color:#d9dde1}
+.info dt{color:#7a838b}
+.note{color:#7a838b}
+.ft{color:var(--paper);border-top:0}
+
+@media (max-width:900px){
+  .hd__nav{background:rgba(255,255,255,.98)}
+}
+/* 写真の上に乗る文字は白のまま */
+.svc__txt,.ba__pane figcaption,.gal figcaption,.pair__lb{color:var(--paper)}
+.pair__lb--after{color:var(--ink)}
